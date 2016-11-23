@@ -1,13 +1,15 @@
 ### Build process
 
-Every day around 5am pst (as specified in `/etc/crontab/`) the `/srv/vta.amigocloud.com/load_data.sh` is run.  This creates about 10 minutes of downtime.
+Every day around 5am pst (as specified in `/etc/crontab/`) the `/srv/vta.amigocloud.com/load_data.sh` is run.  This creates about 10 minutes of downtime (approximately 6 minutes of building the graphs, and another four to start OTP).
 
-
-This script pulls a new OSM file, updates the GTFS files, and runs a build command:
 
 #### load_data.sh
+This script pulls a new OSM file, updates the GTFS files, and runs a build command:
+
 ````
-# supervisor is stopped
+# !/bin/sh
+
+# when run, supervisor needs to be stopped to prevent OTP from spinning back up immedietely
 supervisorctl stop vta:vta_otp
 
 
