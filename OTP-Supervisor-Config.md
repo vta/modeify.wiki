@@ -8,7 +8,7 @@ This script pulls a new OSM file, updates the GTFS files, and runs a build comma
 ````
 # !/bin/sh
 
-java -Xmx3G -Xverify:none -jar /srv/vta.amigocloud.com/OTP/target/otp-1.0.0-shaded.jar --build /srv/vta.amigocloud.com/data --cache 
+java -Xmx3G -Xverify:none -jar /srv/vta.amigocloud.com/OTP/target/otp-1.0.0-shaded.jar --build /srv/vta.amigocloud.com/data --cache /srv/vta.amigocloud.com/ned/
 
 mv ../data/Graph.obj ../data/graphs/default/
 
